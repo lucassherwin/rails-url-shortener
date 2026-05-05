@@ -9,10 +9,9 @@ class SignUpsController < ApplicationController
 
     if @user.save
       start_new_session_for @user
-      redirect_to after_authentication_url, notice: "Welcome aboard!"
+      render json: { redirect_url: after_authentication_url }
     else
-      flash[:create_alert] = "Something went wrong creating your account. Please check the form and try again."
-      render :new, status: :unprocessable_entity
+      render json: { errors: @user.errors.messages }, status: :unprocessable_entity
     end
   end
 

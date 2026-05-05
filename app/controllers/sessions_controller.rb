@@ -8,9 +8,9 @@ class SessionsController < ApplicationController
   def create
     if user = User.authenticate_by(user_params)
       start_new_session_for user
-      redirect_to after_authentication_url
+      render json: { redirect_url: after_authentication_url }
     else
-      redirect_to new_session_path, alert: "Try another email address or password."
+      render json: { errors: { base: [ "Invalid email address or password." ] } }, status: :unauthorized
     end
   end
 

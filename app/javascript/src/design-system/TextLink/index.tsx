@@ -1,18 +1,14 @@
 import React from "react";
 
 interface TextLinkProps {
-  prompt: string;
+  prompt?: string;
   linkText: string;
   onClick: () => void;
 }
 
-const TextLink: React.FC<TextLinkProps> = ({
-  prompt,
-  linkText,
-  onClick,
-}) => {
+const TextLink: React.FC<TextLinkProps> = ({ prompt, linkText, onClick }) => {
   return (
-    <p className="text-gray-400 text-sm mt-3 mb-11">
+    <p className="text-gray-400 text-sm mt-3 mb-5">
       {prompt}
       <span
         className="text-indigo-400 hover:underline ml-1 cursor-pointer"

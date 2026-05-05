@@ -1,7 +1,4 @@
 <%= react_component("SessionForm", props: {
-    signInPath: session_path,
     newPasswordPath: new_password_path,
-    csrfToken: form_authenticity_token,
-    alertMessage: flash[:alert],
   }, prerender: true)
 %>

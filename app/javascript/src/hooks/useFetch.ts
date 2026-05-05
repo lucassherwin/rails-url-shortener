@@ -1,8 +1,11 @@
 export class ApiError extends Error {
   errors: string[];
-  constructor(errors: string[]) {
-    super(errors.join(", "));
+  fieldErrors?: Record<string, string[]>;
+
+  constructor(errors: string[], fieldErrors?: Record<string, string[]>) {
+    super(errors.join(". "));
     this.errors = errors;
+    this.fieldErrors = fieldErrors;
   }
 }
 
@@ -35,16 +38,24 @@ const useFetch = ({ url, method = "GET", body }: UseFetchProps) => {
 
       if (!response.ok) {
         const data = await response.json().catch(() => null);
-        const errors = Array.isArray(data?.errors)
-          ? data.errors
-          : ["Something went wrong"];
-        throw new ApiError(errors);
+        const fieldErrors = data?.errors as
+          | Record<string, string[]>
+          | undefined;
+
+        if (fieldErrors && typeof fieldErrors === "object") {
+          const flatErrors = ([] as string[]).concat(
+            ...Object.values(fieldErrors),
+          );
+
+          throw new ApiError(flatErrors, fieldErrors);
+        }
+
+        throw new ApiError(["Something went wrong"]);
       }
 
       return await response.json();
     } catch (err) {
       throw err instanceof Error ? err : new Error("An unknown error occurred");
-    } finally {
     }
   };
 
