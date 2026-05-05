@@ -3,7 +3,13 @@
 one:
   email_address: one@example.com
   password_digest: <%= password_digest %>
+  first_name: Alice
+  last_name: One
+  username: alice_one
 
 two:
   email_address: two@example.com
   password_digest: <%= password_digest %>
+  first_name: Bob
+  last_name: Two
+  username: bob_two
